@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClipRescue — get deleted camera clips back</title>
+<meta name="description" content="ClipRescue is a free Mac and Windows app that rebuilds deleted video clips from camera SD cards. It only reads your card and never changes it.">
+<meta property="og:title" content="ClipRescue — get deleted camera clips back">
+<meta property="og:description" content="Free Mac and Windows app that rebuilds deleted video clips from camera SD cards.">
+<meta property="og:image" content="assets/icon-256.png">
+<link rel="icon" href="assets/favicon.png">
+<style>
+  :root { --bg:#f7f6f2; --paper:#fff; --ink:#17171a; --muted:#5f5e5a; --line:#e6e3dc; --blue:#1f5fd6; --green:#1a7f37; --amber:#9a6700; }
+  * { box-sizing:border-box }
+  html { scroll-behavior:smooth }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; -webkit-font-smoothing:antialiased }
+  a { color:var(--blue) }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px }
+  nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0 }
+  nav .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:19px; color:var(--ink); text-decoration:none }
+  nav .brand img { width:34px; height:34px }
+  nav .links a { color:var(--muted); text-decoration:none; margin-left:22px; font-size:15px }
+  nav .links a:hover { color:var(--ink) }
+  .hero { display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center; padding:48px 0 72px }
+  .hero h1 { font-size:54px; line-height:1.05; letter-spacing:-.025em; margin:0 0 18px }
+  .hero p.lead { font-size:20px; color:var(--muted); margin:0 0 30px; max-width:34em }
+  .hero .art { justify-self:center; width:min(300px,100%); filter:drop-shadow(0 24px 40px rgba(31,95,214,.25)) }
+  .dl { display:flex; flex-wrap:wrap; gap:12px; align-items:center }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:12px; font-weight:650; font-size:17px; text-decoration:none; border:1.5px solid var(--line); color:var(--ink); background:var(--paper) }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; box-shadow:0 6px 18px rgba(31,95,214,.28) }
+  .btn small { font-weight:500; opacity:.8; font-size:13px }
+  .btn:hover { transform:translateY(-1px) }
+  .meta { color:var(--muted); font-size:14px; margin-top:14px }
+  section { padding:64px 0; border-top:1px solid var(--line) }
+  h2 { font-size:34px; letter-spacing:-.02em; margin:0 0 10px }
+  .sub { color:var(--muted); margin:0 0 34px; max-width:40em }
+  .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px }
+  .card .n { width:34px; height:34px; border-radius:50%; background:#e8effc; color:var(--blue); font-weight:700; display:grid; place-items:center; margin-bottom:14px }
+  .card h3 { margin:0 0 6px; font-size:19px }
+  .card p { margin:0; color:var(--muted); font-size:15.5px }
+  .why { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start }
+  .layout { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px }
+  .row { display:flex; gap:6px; margin:10px 0 18px; flex-wrap:wrap }
+  .blk { height:34px; border-radius:6px; display:grid; place-items:center; color:#fff; font-size:12px; font-weight:700; padding:0 10px }
+  .h { background:#8d8c87 } .p { background:var(--blue) } .m { background:var(--green) } .o { background:#dcd9d1; color:#6b6a66 }
+  .label { font-size:13px; color:var(--muted); font-weight:600 }
+  .help { display:grid; grid-template-columns:1fr 1fr; gap:18px }
+  .help ol { margin:10px 0 0; padding-left:20px; color:var(--ink) }
+  .help li { margin:6px 0; font-size:15.5px }
+  .note { background:#fff8e6; border:1px solid #f0dfb0; color:#5c4500; border-radius:12px; padding:14px 18px; font-size:15px; margin-top:18px }
+  .facts { display:grid; grid-template-columns:repeat(3,1fr); gap:18px }
+  details { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:10px }
+  summary { cursor:pointer; font-weight:650 }
+  details p { color:var(--muted); margin:10px 0 0 }
+  table.dlt { width:100%; border-collapse:collapse; background:var(--paper); border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:15px }
+  .dlt td, .dlt th { padding:12px 16px; border-bottom:1px solid var(--line); text-align:left }
+  .dlt th { color:var(--muted); font-weight:600; font-size:13px }
+  .dlt code { font-size:11px; color:var(--muted); word-break:break-all }
+  footer { padding:36px 0 60px; color:var(--muted); font-size:14px; border-top:1px solid var(--line) }
+  @media (max-width:820px) {
+    .hero { grid-template-columns:1fr; padding-top:20px } .hero .art { width:180px; grid-row:1 }
+    .hero h1 { font-size:40px } .steps, .facts, .help, .why { grid-template-columns:1fr } nav .links { display:none }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="">ClipRescue</a>
+    <div class="links"><a href="#how">How it works</a><a href="#first-launch">First launch</a><a href="#faq">FAQ</a><a href="#download">Download</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <h1>Deleted your camera clips? Get them back.</h1>
+      <p class="lead">ClipRescue rebuilds deleted video clips straight from your SD card and checks every frame.
+        It works where ordinary recovery tools give you files that won't play.</p>
+      <div class="dl" id="dl">
+        <a class="btn primary" id="primary" href="downloads/ClipRescue-macOS.dmg">Download for Mac <small>11 MB</small></a>
+        <a class="btn" id="secondary" href="downloads/ClipRescue-Windows-Setup.exe">Windows <small>12 MB</small></a>
+      </div>
+      <div class="meta">Free · Version 0.2.0 · Mac (Apple Silicon) and Windows 10/11 · Your card is only read, never changed</div>
+    </div>
+    <img class="art" src="assets/icon.png" alt="ClipRescue app icon">
+  </header>
+</div>
+
+<section id="how"><div class="wrap">
+  <h2>Three steps, one window</h2>
+  <p class="sub">Stop using the card as soon as you notice clips are missing. New recordings overwrite deleted ones.</p>
+  <div class="steps">
+    <div class="card"><div class="n">1</div><h3>Choose the card</h3><p>Plug the card into your computer and pick it in ClipRescue. It asks for your password only so it can read the card directly.</p></div>
+    <div class="card"><div class="n">2</div><h3>Scan</h3><p>ClipRescue reads the whole card once and groups the clips it finds into recording sessions, with times and sizes. About 10–25 minutes for 64 GB.</p></div>
+    <div class="card"><div class="n">3</div><h3>Rebuild</h3><p>Tick the session you lost. Each clip is rebuilt to your computer and checked frame by frame: <b style="color:var(--green)">OK</b> or <b style="color:var(--amber)">PARTIAL</b>.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap why">
+  <div>
+    <h2>Why other tools give you broken files</h2>
+    <p class="sub" style="margin-bottom:14px">Cameras like Sony's don't save a clip in one piece. They write a header, the video in 32 MB pieces that can be scattered across the card, and a separate index that says where every frame belongs.</p>
+    <p class="sub">After deleting, nothing links those pieces together. Recovery tools copy "from the start onward" and get a file of the right size that won't play. ClipRescue reads each clip's index, finds every piece by its frame pattern, and puts them back in order.</p>
+  </div>
+  <div class="layout">
+    <div class="label">On the card after deleting</div>
+    <div class="row"><span class="blk h">H</span><span class="blk p">piece 2</span><span class="blk m">index</span><span class="blk o">other</span><span class="blk p">piece 1</span><span class="blk p">piece 3</span></div>
+    <div class="label">After ClipRescue</div>
+    <div class="row"><span class="blk h">header</span><span class="blk p">piece 1</span><span class="blk p">piece 2</span><span class="blk p">piece 3</span><span class="blk m">index</span></div>
+    <div class="label" style="font-weight:500">A playable MP4, every frame checked</div>
+  </div>
+</div></section>
+
+<section id="first-launch"><div class="wrap">
+  <h2>Opening it the first time</h2>
+  <p class="sub">ClipRescue isn't signed with paid Apple or Microsoft developer certificates yet, so your computer shows a one-time warning. Here's how to open it.</p>
+  <div class="help">
+    <div class="card"><h3>Mac</h3>
+      <ol>
+        <li>Open the downloaded <b>.dmg</b> and drag <b>ClipRescue</b> into <b>Applications</b>.</li>
+        <li>Open ClipRescue. If you see <i>"ClipRescue" Not Opened</i>, click <b>Done</b>.</li>
+        <li>Open <b>Apple menu → System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to ClipRescue.</li>
+        <li>Confirm with your password. From now on it opens normally.</li>
+      </ol></div>
+    <div class="card"><h3>Windows</h3>
+      <ol>
+        <li>Run <b>ClipRescue-Windows-Setup.exe</b>.</li>
+        <li>If Windows SmartScreen appears, click <b>More info → Run anyway</b>.</li>
+        <li>Finish the installer, then open ClipRescue from the Start menu.</li>
+        <li>Click <b>Yes</b> on the administrator prompt. It's needed to read the card.</li>
+      </ol></div>
+  </div>
+  <div class="note">Only download ClipRescue from this page. The warning is about the missing paid certificate, not something found in the app.</div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Safe by design</h2>
+  <p class="sub">Your footage is personal. ClipRescue is built so it never leaves your computer.</p>
+  <div class="facts">
+    <div class="card"><h3>Read-only</h3><p>The card is opened for reading only. ClipRescue never writes to it, so trying it can't make things worse.</p></div>
+    <div class="card"><h3>Stays on your computer</h3><p>No uploads, no account, no tracking. Rebuilt clips are saved only to a folder you choose in your home folder.</p></div>
+    <div class="card"><h3>Honest results</h3><p>Every rebuilt clip is checked frame by frame and marked OK or PARTIAL, so you know exactly what you got back.</p></div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Which cameras does it work with?</summary><p>It's proven on Sony XAVC clips (4K HEVC and H.264 MP4) on exFAT cards — that's what it was built and tested on. Other cameras that save clips the same way may work. If yours doesn't, the scan simply finds nothing, and nothing on the card changes.</p></details>
+  <details><summary>Can it recover everything?</summary><p>No tool can bring back footage that has been recorded over. Clips that were partly overwritten are marked PARTIAL. The sooner you stop using the card, the more you'll get back.</p></details>
+  <details><summary>Does it work on Intel Macs?</summary><p>Not yet — the Mac download needs an Apple Silicon Mac (M1 or newer). Intel support is planned.</p></details>
+  <details><summary>Has Windows been tested?</summary><p>The Windows app is new. It's built and checked automatically, but hasn't yet been tried by many people with real cards. If you try it, we'd love to hear how it went.</p></details>
+  <details><summary>How much space do I need?</summary><p>About as much free space on your computer as the clips you rebuild. ClipRescue shows the size before you start and skips clips that won't fit.</p></details>
+  <details><summary>Is it really free?</summary><p>Yes. No trial, no limits, no account.</p></details>
+</div></section>
+
+<section id="download"><div class="wrap">
+  <h2>Download</h2>
+  <p class="sub">Version 0.2.0. A short overview is also available as a <a href="downloads/ClipRescue-Overview.pdf">PDF</a>.</p>
+  <table class="dlt">
+    <tr><th>System</th><th>File</th><th>Size</th><th>SHA-256 checksum</th></tr>
+    <tr><td>Mac (Apple Silicon, macOS 11+)</td><td><a href="downloads/ClipRescue-macOS.dmg">ClipRescue-macOS.dmg</a></td><td>11.1 MB</td><td><code>c3cb51f710df358fa89b0438637cff0207faea4c54a9f916aa72c85e7279505b</code></td></tr>
+    <tr><td>Windows 10/11 (64-bit)</td><td><a href="downloads/ClipRescue-Windows-Setup.exe">ClipRescue-Windows-Setup.exe</a></td><td>11.6 MB</td><td><code>a699d4127a55ab2071080d177d52e9fb078f0d4b3780a0236215c8bd9997dc78</code></td></tr>
+  </table>
+</div></section>
+
+<footer><div class="wrap">ClipRescue · Free · Made for anyone who has lost footage they care about.</div></footer>
+
+<script>
+  (function () {
+    var ua = navigator.userAgent || "", win = /Windows/i.test(ua);
+    if (win) {
+      var p = document.getElementById("primary"), s = document.getElementById("secondary");
+      p.href = "downloads/ClipRescue-Windows-Setup.exe"; p.innerHTML = "Download for Windows <small>12 MB</small>";
+      s.href = "downloads/ClipRescue-macOS.dmg"; s.innerHTML = "Mac <small>11 MB</small>";
+    }
+  })();
+</script>
+</body>
+</html>
