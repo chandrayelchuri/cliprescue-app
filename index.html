@@ -113,14 +113,13 @@
 
 <section id="first-launch"><div class="wrap">
   <h2>Opening it the first time</h2>
-  <p class="sub">ClipRescue isn't signed with paid Apple or Microsoft developer certificates yet, so your computer shows a one-time warning. Here's how to open it.</p>
+  <p class="sub">The Mac app is signed with an Apple Developer ID and notarized by Apple. The Windows app isn't code-signed yet, so Windows shows a one-time warning.</p>
   <div class="help">
     <div class="card"><h3>Mac</h3>
       <ol>
         <li>Open the downloaded <b>.dmg</b> and drag <b>ClipRescue</b> into <b>Applications</b>.</li>
-        <li>Open ClipRescue. If you see <i>"ClipRescue" Not Opened</i>, click <b>Done</b>.</li>
-        <li>Open <b>Apple menu → System Settings → Privacy &amp; Security</b>, scroll down, and click <b>Open Anyway</b> next to ClipRescue.</li>
-        <li>Confirm with your password. From now on it opens normally.</li>
+        <li>Open ClipRescue. macOS confirms it was <b>checked by Apple</b> — click <b>Open</b>.</li>
+        <li>Enter your Mac password when asked. It's only used to read the card.</li>
       </ol></div>
     <div class="card"><h3>Windows</h3>
       <ol>
@@ -130,7 +129,7 @@
         <li>Click <b>Yes</b> on the administrator prompt. It's needed to read the card.</li>
       </ol></div>
   </div>
-  <div class="note">Only download ClipRescue from this page. The warning is about the missing paid certificate, not something found in the app.</div>
+  <div class="note">Only download ClipRescue from this page. The Windows warning is about the missing paid certificate, not something found in the app.</div>
 </div></section>
 
 <section><div class="wrap">
@@ -145,7 +144,7 @@
 
 <section id="faq"><div class="wrap">
   <h2>Questions</h2>
-  <details><summary>Which cameras does it work with?</summary><p>It's proven on Sony XAVC clips (4K HEVC and H.264 MP4) on exFAT cards — that's what it was built and tested on. Other cameras that save clips the same way may work. If yours doesn't, the scan simply finds nothing, and nothing on the card changes.</p></details>
+  <details><summary>Which cameras does it work with?</summary><p>It's proven on Sony XAVC clips (4K HEVC and H.264 MP4) on exFAT cards — that's what it was built and tested on. FAT32 cards (usually 32 GB and smaller) are supported too, tested on simulated cards. Other cameras that save clips the same way may work. If yours doesn't, the scan simply finds nothing, and nothing on the card changes.</p></details>
   <details><summary>Can it recover everything?</summary><p>No tool can bring back footage that has been recorded over. Clips that were partly overwritten are marked PARTIAL. The sooner you stop using the card, the more you'll get back.</p></details>
   <details><summary>Does it work on Intel Macs?</summary><p>Not yet — the Mac download needs an Apple Silicon Mac (M1 or newer). Intel support is planned.</p></details>
   <details><summary>Has Windows been tested?</summary><p>The Windows app is new. It's built and checked automatically, but hasn't yet been tried by many people with real cards. If you try it, we'd love to hear how it went.</p></details>
