@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClipRescue — get deleted photos and videos back from SD cards</title>
-<meta name="description" content="ClipRescue is a free Mac and Windows app that recovers deleted photos and videos from camera SD cards, any brand. It only reads your card and never changes it.">
-<meta property="og:title" content="ClipRescue — get deleted camera clips back">
+<title>SnapRescue — get deleted photos and videos back from SD cards</title>
+<meta name="description" content="SnapRescue is a free Mac and Windows app that recovers deleted photos and videos from camera SD cards, any brand. It only reads your card and never changes it.">
+<meta property="og:title" content="SnapRescue — get deleted camera clips back">
 <meta property="og:description" content="Free Mac and Windows app that recovers deleted photos and videos from camera SD cards.">
 <meta property="og:image" content="assets/icon-256.png">
 <link rel="icon" href="assets/favicon.png">
@@ -67,22 +67,22 @@
 <body>
 <div class="wrap">
   <nav>
-    <a class="brand" href="#"><img src="assets/icon-256.png" alt="">ClipRescue</a>
+    <a class="brand" href="#"><img src="assets/icon-256.png" alt="">SnapRescue</a>
     <div class="links"><a href="#how">How it works</a><a href="#first-launch">First launch</a><a href="#faq">FAQ</a><a href="#download">Download</a></div>
   </nav>
 
   <header class="hero">
     <div>
       <h1>Deleted photos or videos? Get them back.</h1>
-      <p class="lead">ClipRescue recovers deleted photos and videos from SD cards — Canon, Nikon, Sony, Fujifilm, GoPro, DJI and more — with their original names. You see every deleted file — name, date, size and a preview read from the card — before you recover anything, and every recovered file is checked.
+      <p class="lead">SnapRescue recovers deleted photos and videos from SD cards — Canon, Nikon, Sony, Fujifilm, GoPro, DJI and more — with their original names. You see every deleted file — name, date, size and a preview read from the card — before you recover anything, and every recovered file is checked.
         For Sony clips scattered across the card, it rebuilds them where ordinary tools give you files that won't play.</p>
       <div class="dl" id="dl">
-        <a class="btn primary" id="primary" href="downloads/ClipRescue-macOS.dmg">Download for Mac <small>12 MB</small></a>
-        <a class="btn" id="secondary" href="downloads/ClipRescue-Windows-Setup.exe">Windows <small>12 MB</small></a>
+        <a class="btn primary" id="primary" href="downloads/SnapRescue-macOS.dmg">Download for Mac <small>12 MB</small></a>
+        <a class="btn" id="secondary" href="downloads/SnapRescue-Windows-Setup.exe">Windows <small>12 MB</small></a>
       </div>
       <div class="meta">Free · Version 0.2.5 · Mac (Apple Silicon) and Windows 10/11 · Your card is only read, never changed</div>
     </div>
-    <img class="art" src="assets/icon.png" alt="ClipRescue app icon">
+    <img class="art" src="assets/icon.png" alt="SnapRescue app icon">
   </header>
 </div>
 
@@ -90,8 +90,8 @@
   <h2>Three steps, one window</h2>
   <p class="sub">Stop using the card as soon as you notice clips are missing. New recordings overwrite deleted ones.</p>
   <div class="steps">
-    <div class="card"><div class="n">1</div><h3>Choose the card</h3><p>Plug the card into your computer and pick it in ClipRescue. It asks for your password only so it can read the card directly.</p></div>
-    <div class="card"><div class="n">2</div><h3>Scan</h3><p>ClipRescue reads the whole card once and groups the clips it finds into recording sessions, with times and sizes. About 10–25 minutes for 64 GB.</p></div>
+    <div class="card"><div class="n">1</div><h3>Choose the card</h3><p>Plug the card into your computer and pick it in SnapRescue. It asks for your password only so it can read the card directly.</p></div>
+    <div class="card"><div class="n">2</div><h3>Scan</h3><p>SnapRescue reads the whole card once and groups the clips it finds into recording sessions, with times and sizes. About 10–25 minutes for 64 GB.</p></div>
     <div class="card"><div class="n">3</div><h3>Rebuild</h3><p>Tick the session you lost. Each clip is rebuilt to your computer and checked frame by frame: <b style="color:var(--green)">OK</b> or <b style="color:var(--amber)">PARTIAL</b>.</p></div>
   </div>
 </div></section>
@@ -100,12 +100,12 @@
   <div>
     <h2>Why other tools give you broken files</h2>
     <p class="sub" style="margin-bottom:14px">Cameras like Sony's don't save a clip in one piece. They write a header, the video in 32 MB pieces that can be scattered across the card, and a separate index that says where every frame belongs.</p>
-    <p class="sub">After deleting, nothing links those pieces together. Recovery tools copy "from the start onward" and get a file of the right size that won't play. ClipRescue reads each clip's index, finds every piece by its frame pattern, and puts them back in order.</p>
+    <p class="sub">After deleting, nothing links those pieces together. Recovery tools copy "from the start onward" and get a file of the right size that won't play. SnapRescue reads each clip's index, finds every piece by its frame pattern, and puts them back in order.</p>
   </div>
   <div class="layout">
     <div class="label">On the card after deleting</div>
     <div class="row"><span class="blk h">H</span><span class="blk p">piece 2</span><span class="blk m">index</span><span class="blk o">other</span><span class="blk p">piece 1</span><span class="blk p">piece 3</span></div>
-    <div class="label">After ClipRescue</div>
+    <div class="label">After SnapRescue</div>
     <div class="row"><span class="blk h">header</span><span class="blk p">piece 1</span><span class="blk p">piece 2</span><span class="blk p">piece 3</span><span class="blk m">index</span></div>
     <div class="label" style="font-weight:500">A playable MP4, every frame checked</div>
   </div>
@@ -117,26 +117,26 @@
   <div class="help">
     <div class="card"><h3>Mac</h3>
       <ol>
-        <li>Open the downloaded <b>.dmg</b> and drag <b>ClipRescue</b> into <b>Applications</b>.</li>
-        <li>Open ClipRescue. macOS confirms it was <b>checked by Apple</b> — click <b>Open</b>.</li>
-        <li>When you scan, a standard macOS window asks for your Mac password so ClipRescue can read the card. It only reads; nothing on the card changes.</li>
+        <li>Open the downloaded <b>.dmg</b> and drag <b>SnapRescue</b> into <b>Applications</b>.</li>
+        <li>Open SnapRescue. macOS confirms it was <b>checked by Apple</b> — click <b>Open</b>.</li>
+        <li>When you scan, a standard macOS window asks for your Mac password so SnapRescue can read the card. It only reads; nothing on the card changes.</li>
       </ol></div>
     <div class="card"><h3>Windows</h3>
       <ol>
-        <li>Run <b>ClipRescue-Windows-Setup.exe</b>.</li>
+        <li>Run <b>SnapRescue-Windows-Setup.exe</b>.</li>
         <li>If Windows SmartScreen appears, click <b>More info → Run anyway</b>.</li>
-        <li>Finish the installer, then open ClipRescue from the Start menu.</li>
+        <li>Finish the installer, then open SnapRescue from the Start menu.</li>
         <li>Click <b>Yes</b> on the administrator prompt. It's needed to read the card.</li>
       </ol></div>
   </div>
-  <div class="note">Only download ClipRescue from this page. The Windows warning is about the missing paid certificate, not something found in the app.</div>
+  <div class="note">Only download SnapRescue from this page. The Windows warning is about the missing paid certificate, not something found in the app.</div>
 </div></section>
 
 <section><div class="wrap">
   <h2>Safe by design</h2>
-  <p class="sub">Your footage is personal. ClipRescue is built so it never leaves your computer.</p>
+  <p class="sub">Your footage is personal. SnapRescue is built so it never leaves your computer.</p>
   <div class="facts">
-    <div class="card"><h3>Read-only</h3><p>The card is opened for reading only. ClipRescue never writes to it, so trying it can't make things worse.</p></div>
+    <div class="card"><h3>Read-only</h3><p>The card is opened for reading only. SnapRescue never writes to it, so trying it can't make things worse.</p></div>
     <div class="card"><h3>Stays on your computer</h3><p>No uploads, no account, no tracking. Rebuilt clips are saved only to a folder you choose in your home folder.</p></div>
     <div class="card"><h3>Honest results</h3><p>Every rebuilt clip is checked frame by frame and marked OK or PARTIAL, so you know exactly what you got back.</p></div>
   </div>
@@ -148,29 +148,29 @@
   <details><summary>Can it recover everything?</summary><p>No tool can bring back footage that has been recorded over. Clips that were partly overwritten are marked PARTIAL. The sooner you stop using the card, the more you'll get back.</p></details>
   <details><summary>Does it work on Intel Macs?</summary><p>Not yet — the Mac download needs an Apple Silicon Mac (M1 or newer). Intel support is planned.</p></details>
   <details><summary>Has Windows been tested?</summary><p>The Windows app is new. It's built and checked automatically, but hasn't yet been tried by many people with real cards. If you try it, we'd love to hear how it went.</p></details>
-  <details><summary>How much space do I need?</summary><p>About as much free space on your computer as the clips you rebuild. ClipRescue shows the size before you start and skips clips that won't fit.</p></details>
+  <details><summary>How much space do I need?</summary><p>About as much free space on your computer as the clips you rebuild. SnapRescue shows the size before you start and skips clips that won't fit.</p></details>
   <details><summary>Is it really free?</summary><p>Yes. No trial, no limits, no account.</p></details>
 </div></section>
 
 <section id="download"><div class="wrap">
   <h2>Download</h2>
-  <p class="sub">Version 0.2.5. A short overview is also available as a <a href="downloads/ClipRescue-Overview.pdf">PDF</a>.</p>
+  <p class="sub">Version 0.2.5. A short overview is also available as a <a href="downloads/SnapRescue-Overview.pdf">PDF</a>.</p>
   <table class="dlt">
     <tr><th>System</th><th>File</th><th>Size</th><th>SHA-256 checksum</th></tr>
-    <tr><td>Mac (Apple Silicon, macOS 11+)</td><td><a href="downloads/ClipRescue-macOS.dmg">ClipRescue-macOS.dmg</a></td><td>11.7 MB</td><td><code>99c952cb6f9b202a9fccb9011c25c0dd69631fe024585a27faf45f106fe8527b</code></td></tr>
-    <tr><td>Windows 10/11 (64-bit)</td><td><a href="downloads/ClipRescue-Windows-Setup.exe">ClipRescue-Windows-Setup.exe</a></td><td>12.2 MB</td><td><code>e8eb844b09c462272e3010788bcba139a4719eca7d0b8ba47b651c8e6faa7ffc</code></td></tr>
+    <tr><td>Mac (Apple Silicon, macOS 11+)</td><td><a href="downloads/SnapRescue-macOS.dmg">SnapRescue-macOS.dmg</a></td><td>11.7 MB</td><td><code>99c952cb6f9b202a9fccb9011c25c0dd69631fe024585a27faf45f106fe8527b</code></td></tr>
+    <tr><td>Windows 10/11 (64-bit)</td><td><a href="downloads/SnapRescue-Windows-Setup.exe">SnapRescue-Windows-Setup.exe</a></td><td>12.2 MB</td><td><code>e8eb844b09c462272e3010788bcba139a4719eca7d0b8ba47b651c8e6faa7ffc</code></td></tr>
   </table>
 </div></section>
 
-<footer><div class="wrap">ClipRescue · Free · Made for anyone who has lost footage they care about.</div></footer>
+<footer><div class="wrap">SnapRescue · Free · Made for anyone who has lost footage they care about.</div></footer>
 
 <script>
   (function () {
     var ua = navigator.userAgent || "", win = /Windows/i.test(ua);
     if (win) {
       var p = document.getElementById("primary"), s = document.getElementById("secondary");
-      p.href = "downloads/ClipRescue-Windows-Setup.exe"; p.innerHTML = "Download for Windows <small>12 MB</small>";
-      s.href = "downloads/ClipRescue-macOS.dmg"; s.innerHTML = "Mac <small>12 MB</small>";
+      p.href = "downloads/SnapRescue-Windows-Setup.exe"; p.innerHTML = "Download for Windows <small>12 MB</small>";
+      s.href = "downloads/SnapRescue-macOS.dmg"; s.innerHTML = "Mac <small>12 MB</small>";
     }
   })();
 </script>
